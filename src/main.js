@@ -139,6 +139,10 @@ const MEDIA_MIME_PREFIXES = [
   'application/dash+xml',
 ];
 
+// Some Windows systems crash Electron's GPU process before the first window
+// can be created. Keep the Basic release usable there; Chromium will use its
+// software compositor and video decoder instead of exiting the whole app.
+app.disableHardwareAcceleration();
 app.setPath('userData', USER_DATA_PATH);
 app.setPath('sessionData', SESSION_DATA_PATH);
 
