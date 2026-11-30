@@ -117,9 +117,13 @@
 
     if (isHostOrSubdomain(host, 'douyin.com')) {
       const modalId = parsed.searchParams.get('modal_id');
-      const videoId = pathname.match(/^\/video\/(\d+)/i)?.[1]
+      const videoId = pathname.match(/^\/(?:video|note)\/(\d+)/i)?.[1]
         || (/^\d{12,}$/.test(String(modalId || '')) ? modalId : null);
-      if (videoId) return { provider: 'douyin', mediaId: videoId, pageKind: 'video' };
+      if (videoId) return {
+        provider: 'douyin',
+        mediaId: videoId,
+        pageKind: /^\/note\//i.test(pathname) ? 'post' : 'video',
+      };
     }
 
     if (isHostOrSubdomain(host, 'xiaohongshu.com')) {

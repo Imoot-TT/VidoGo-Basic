@@ -655,9 +655,9 @@ const RECORDING_SETTING_TEXT = {
 };
 for (const [locale, copy] of Object.entries(RECORDING_SETTING_TEXT)) Object.assign(TEXT_TABLES[locale], copy);
 const MEDIA_FILTER_TEXT = {
-  'zh-CN': { allResolutions: '全部分辨率', mediaPanel: '媒体资源', showVariants: '选择下载内容', hideVariants: '收起下载内容', downloadVideo: '下载视频', downloadImage: '下载图片', downloadAllImages: '下载全部图片 ({count})', imageNumber: '图片 {index}', quickDownload: '配套素材', assetStorageHint: '视频、MP3、封面和字幕保存到同一素材项目', videoQuality: '视频画质', extractMp3: '提取 MP3', downloadCover: '下载封面', downloadSubtitle: '下载字幕', chooseSubtitle: '选择字幕', subtitleDetecting: '字幕检测中…', automaticSubtitle: '自动字幕', assetType: '类型', assetVideo: '视频', assetAudio: 'MP3', assetImage: '图片', assetSubtitle: '字幕', previewVideo: '播放视频', previewAudio: '试听 MP3', previewImage: '预览图片', openSubtitle: '打开字幕', mediaPreview: '媒体预览', previewLoading: '正在打开本地文件…', previewUnsupported: '当前内置播放器不支持此文件编码，可使用系统应用打开。', openWithSystem: '使用系统应用打开' },
-  'zh-TW': { allResolutions: '全部解析度', mediaPanel: '媒體資源', showVariants: '選擇下載內容', hideVariants: '收起下載內容', downloadVideo: '下載影片', downloadImage: '下載圖片', downloadAllImages: '下載全部圖片 ({count})', imageNumber: '圖片 {index}', quickDownload: '配套素材', assetStorageHint: '影片、MP3、封面和字幕會儲存到同一素材專案', videoQuality: '影片畫質', extractMp3: '擷取 MP3', downloadCover: '下載封面', downloadSubtitle: '下載字幕', chooseSubtitle: '選擇字幕', subtitleDetecting: '字幕偵測中…', automaticSubtitle: '自動字幕', assetType: '類型', assetVideo: '影片', assetAudio: 'MP3', assetImage: '圖片', assetSubtitle: '字幕', previewVideo: '播放影片', previewAudio: '試聽 MP3', previewImage: '預覽圖片', openSubtitle: '開啟字幕', mediaPreview: '媒體預覽', previewLoading: '正在開啟本機檔案…', previewUnsupported: '內建播放器不支援此檔案編碼，可使用系統應用程式開啟。', openWithSystem: '使用系統應用程式開啟' },
-  en: { allResolutions: 'All resolutions', mediaPanel: 'Media resources', showVariants: 'Choose download content', hideVariants: 'Hide download content', downloadVideo: 'Download video', downloadImage: 'Download image', downloadAllImages: 'Download all images ({count})', imageNumber: 'Image {index}', quickDownload: 'Related assets', assetStorageHint: 'Video, MP3, cover, and subtitles share one media project', videoQuality: 'Video quality', extractMp3: 'Extract MP3', downloadCover: 'Download cover', downloadSubtitle: 'Download subtitles', chooseSubtitle: 'Choose subtitles', subtitleDetecting: 'Detecting subtitles…', automaticSubtitle: 'Automatic captions', assetType: 'Type', assetVideo: 'Video', assetAudio: 'MP3', assetImage: 'Image', assetSubtitle: 'Subtitle', previewVideo: 'Play video', previewAudio: 'Play MP3', previewImage: 'Preview image', openSubtitle: 'Open subtitle', mediaPreview: 'Media preview', previewLoading: 'Opening the local file…', previewUnsupported: 'The built-in player does not support this file codec. Open it with a system app instead.', openWithSystem: 'Open with system app' },
+  'zh-CN': { allResolutions: '全部分辨率', mediaPanel: '媒体资源', showVariants: '选择下载内容', hideVariants: '收起下载内容', downloadVideo: '下载视频', downloadImage: '下载图片', downloadAllImages: '下载全部图片 ({count})', imageNumber: '图片 {index}', quickDownload: '配套素材', assetStorageHint: '视频、MP3、封面和字幕保存到同一素材项目', videoQuality: '视频画质', extractMp3: '提取 MP3', downloadCover: '下载封面', videoFirstFrame: '视频首帧', downloadSubtitle: '下载字幕', chooseSubtitle: '选择字幕', subtitleDetecting: '字幕检测中…', automaticSubtitle: '自动字幕', assetType: '类型', assetVideo: '视频', assetAudio: 'MP3', assetImage: '图片', assetSubtitle: '字幕', previewVideo: '播放视频', previewAudio: '试听 MP3', previewImage: '预览图片', openSubtitle: '打开字幕', mediaPreview: '媒体预览', previewLoading: '正在打开本地文件…', previewUnsupported: '当前内置播放器不支持此文件编码，可使用系统应用打开。', openWithSystem: '使用系统应用打开' },
+  'zh-TW': { allResolutions: '全部解析度', mediaPanel: '媒體資源', showVariants: '選擇下載內容', hideVariants: '收起下載內容', downloadVideo: '下載影片', downloadImage: '下載圖片', downloadAllImages: '下載全部圖片 ({count})', imageNumber: '圖片 {index}', quickDownload: '配套素材', assetStorageHint: '影片、MP3、封面和字幕會儲存到同一素材專案', videoQuality: '影片畫質', extractMp3: '擷取 MP3', downloadCover: '下載封面', videoFirstFrame: '影片首幀', downloadSubtitle: '下載字幕', chooseSubtitle: '選擇字幕', subtitleDetecting: '字幕偵測中…', automaticSubtitle: '自動字幕', assetType: '類型', assetVideo: '影片', assetAudio: 'MP3', assetImage: '圖片', assetSubtitle: '字幕', previewVideo: '播放影片', previewAudio: '試聽 MP3', previewImage: '預覽圖片', openSubtitle: '開啟字幕', mediaPreview: '媒體預覽', previewLoading: '正在開啟本機檔案…', previewUnsupported: '內建播放器不支援此檔案編碼，可使用系統應用程式開啟。', openWithSystem: '使用系統應用程式開啟' },
+  en: { allResolutions: 'All resolutions', mediaPanel: 'Media resources', showVariants: 'Choose download content', hideVariants: 'Hide download content', downloadVideo: 'Download video', downloadImage: 'Download image', downloadAllImages: 'Download all images ({count})', imageNumber: 'Image {index}', quickDownload: 'Related assets', assetStorageHint: 'Video, MP3, cover, and subtitles share one media project', videoQuality: 'Video quality', extractMp3: 'Extract MP3', downloadCover: 'Download cover', videoFirstFrame: 'Video first frame', downloadSubtitle: 'Download subtitles', chooseSubtitle: 'Choose subtitles', subtitleDetecting: 'Detecting subtitles…', automaticSubtitle: 'Automatic captions', assetType: 'Type', assetVideo: 'Video', assetAudio: 'MP3', assetImage: 'Image', assetSubtitle: 'Subtitle', previewVideo: 'Play video', previewAudio: 'Play MP3', previewImage: 'Preview image', openSubtitle: 'Open subtitle', mediaPreview: 'Media preview', previewLoading: 'Opening the local file…', previewUnsupported: 'The built-in player does not support this file codec. Open it with a system app instead.', openWithSystem: 'Open with system app' },
   ru: { allResolutions: 'Все разрешения' },
   pt: { allResolutions: 'Todas as resoluções' },
   vi: { allResolutions: 'Tất cả độ phân giải' },
@@ -665,6 +665,12 @@ const MEDIA_FILTER_TEXT = {
   ar: { allResolutions: 'كل درجات الدقة' },
 };
 for (const [locale, copy] of Object.entries(MEDIA_FILTER_TEXT)) Object.assign(TEXT_TABLES[locale], copy);
+const QUICK_ASSET_TEXT = {
+  'zh-CN': { quickDownloadLabel: '附加素材' },
+  'zh-TW': { quickDownloadLabel: '附加素材' },
+  en: { quickDownloadLabel: 'Extras' },
+};
+for (const [locale, copy] of Object.entries(QUICK_ASSET_TEXT)) Object.assign(TEXT_TABLES[locale], copy);
 const LIBRARY_TEXT = {
   'zh-CN': {
     library: '素材库', libraryTitle: '素材库', libraryDescription: '视频、MP3、封面和字幕按来源归入同一个媒体项目。',
@@ -2027,6 +2033,8 @@ function createTab(url = HOME_URL, title = text('newTab'), options = {}) {
     lastEnrichedUrl: null,
     activeMediaContext: null,
     activeMediaExtractionKey: null,
+    douyinImagePostActive: false,
+    douyinImageMediaId: '',
     activeMediaNetworkCandidates: [],
     recentStockMediaCandidate: null,
     pendingNativeDownloadMetadata: null,
@@ -2128,6 +2136,8 @@ function attachWebviewEvents(tab) {
       handleStockMediaContext(tab, event.args?.[0]);
     } else if (event.channel === 'vidogo:xiaohongshu-media') {
       handleXiaohongshuMediaContext(tab, event.args?.[0]);
+    } else if (event.channel === 'vidogo:douyin-media') {
+      handleDouyinMediaContext(tab, event.args?.[0]);
     } else if (event.channel === 'vidogo:site-download-metadata') {
       handleSiteDownloadMetadata(tab, event.args?.[0]);
     } else if (event.channel === 'vidogo:site-download-intent') {
@@ -3733,6 +3743,22 @@ function createTikTokActiveMediaProbeScript() {
     ).toString(36);
     const mediaId = reportedMediaId || ('active-' + mediaHash);
     const selected = primary || variants[0] || null;
+    const frameThumbnail = (() => {
+      if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) return '';
+      if (typeof video.__vidogoFrameThumbnail === 'string' && video.__vidogoFrameThumbnail) return video.__vidogoFrameThumbnail;
+      try {
+        const scale = Math.min(1, 320 / video.videoWidth);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+        const context = canvas.getContext('2d', { alpha: false });
+        if (!context) return '';
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.76);
+        video.__vidogoFrameThumbnail = dataUrl.length <= 512000 ? dataUrl : '';
+        return video.__vidogoFrameThumbnail;
+      } catch { return ''; }
+    })();
     if (!playingUrl && !selected?.url && (!reportedMediaId || !author)) return null;
     return {
       provider: 'tiktok',
@@ -3740,7 +3766,7 @@ function createTikTokActiveMediaProbeScript() {
       canonicalUrl: reportedMediaId && author ? (location.origin + '/@' + author + '/video/' + reportedMediaId) : location.href,
       title: String(domTitle || activeItem?.desc || activeItem?.description || activeItem?.title || '').replace(/\\s+/g, ' ').trim() || (author + ' · TikTok'),
       thumbnailUrl: firstUrl(video.poster) || visibleThumbnail || firstUrl(media.cover) || firstUrl(media.originCover)
-        || firstUrl(media.dynamicCover) || firstUrl(activeItem?.cover),
+        || firstUrl(media.dynamicCover) || firstUrl(activeItem?.cover) || frameThumbnail,
       directUrl: selected?.url || playingUrl || '',
       width: integer(video.videoWidth) || selected?.width || 0,
       height: integer(video.videoHeight) || selected?.height || 0,
@@ -3856,9 +3882,25 @@ function createDouyinActiveMediaProbeScript() {
       .sort((left, right) => (right.resolution - left.resolution) || (right.sizeBytes - left.sizeBytes))
       .slice(0, 12);
     const selected = primary || variants[0] || null;
+    const frameThumbnail = (() => {
+      if (activeVideo.readyState < 2 || !activeVideo.videoWidth || !activeVideo.videoHeight) return '';
+      if (typeof activeVideo.__vidogoFrameThumbnail === 'string' && activeVideo.__vidogoFrameThumbnail) return activeVideo.__vidogoFrameThumbnail;
+      try {
+        const scale = Math.min(1, 320 / activeVideo.videoWidth);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(activeVideo.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(activeVideo.videoHeight * scale));
+        const context = canvas.getContext('2d', { alpha: false });
+        if (!context) return '';
+        context.drawImage(activeVideo, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.76);
+        activeVideo.__vidogoFrameThumbnail = dataUrl.length <= 512000 ? dataUrl : '';
+        return activeVideo.__vidogoFrameThumbnail;
+      } catch { return ''; }
+    })();
     const thumbnailUrl = firstUrl(media.cover) || firstUrl(media.coverUrlList)
       || firstUrl(media.originCover) || firstUrl(media.originCoverUrlList)
-      || firstUrl(media.dynamicCover);
+      || firstUrl(media.dynamicCover) || frameThumbnail;
     return {
       provider: 'douyin',
       mediaId: targetId,
@@ -3954,6 +3996,13 @@ function safeActiveMediaUrl(value, maxLength = 16384) {
   }
 }
 
+function safeThumbnailUrl(value, maxLength = 512_000) {
+  const raw = String(value || '').trim();
+  if (!raw || raw.length > maxLength) return null;
+  if (/^data:image\/(?:jpeg|jpg|png|webp);base64,[a-z0-9+/=\s]+$/i.test(raw)) return raw;
+  return safeActiveMediaUrl(raw, maxLength);
+}
+
 function safePositiveInteger(value) {
   const number = Number(value || 0);
   return Number.isFinite(number) && number > 0 ? Math.round(number) : null;
@@ -3994,6 +4043,22 @@ function candidateMatchesActiveMedia(candidate, context) {
 async function handleActiveMediaContext(tab, payload) {
   const provider = tabProvider(tab);
   if (!tab || !['tiktok', 'douyin'].includes(provider) || payload?.provider !== provider) return;
+  // Douyin image notes often keep unrelated feed videos mounted in the same
+  // modal/profile document. Keep the gallery against unrelated heartbeats,
+  // but let a real video payload for the same media id take over when the
+  // image reporter made a false positive claim.
+  if (provider === 'douyin' && tab.douyinImagePostActive === true) {
+    const incomingMediaId = String(payload?.mediaId || '');
+    const hasVideoSignal = Boolean(
+      payload?.directUrl
+      || payload?.hasVideo === true
+      || payload?.playing === true
+      || (Array.isArray(payload?.variants) && payload.variants.length > 0),
+    );
+    if (!hasVideoSignal && (!incomingMediaId || incomingMediaId === tab.douyinImageMediaId)) return;
+    tab.douyinImagePostActive = false;
+    tab.douyinImageMediaId = '';
+  }
   if (payload?.cleared) {
     tab.activeMediaContext = null;
     tab.activeMediaExtractionKey = null;
@@ -4021,7 +4086,7 @@ async function handleActiveMediaContext(tab, payload) {
     mediaId: canonicalMatches ? canonicalPage.mediaId : reportedMediaId,
     canonicalUrl: canonicalMatches ? canonicalPage.normalizedUrl : reportedCanonicalUrl,
     title: String(payload.title || (provider === 'douyin' ? '抖音视频' : 'TikTok video')).trim().slice(0, 300),
-    thumbnailUrl: safeActiveMediaUrl(payload.thumbnailUrl, 8192),
+    thumbnailUrl: safeThumbnailUrl(payload.thumbnailUrl),
     directUrl,
     width: safePositiveInteger(payload.width),
     height: safePositiveInteger(payload.height),
@@ -4154,6 +4219,86 @@ function handleXiaohongshuMediaContext(tab, payload) {
   if (tab.id === state.activeTabId) renderCandidates();
 }
 
+function handleDouyinMediaContext(tab, payload) {
+  const provider = tabProvider(tab);
+  if (!tab || provider !== 'douyin' || payload?.provider !== provider) return;
+  if (payload?.cleared) {
+    // Keep a confirmed gallery through a short DOM rebuild. Navigation resets
+    // this flag, while a different active media id below is allowed to take
+    // over the tab.
+    if (tab.douyinImagePostActive === true) return;
+    // A normal Douyin video reports through the active-video channel. Do not
+    // let the gallery channel's empty heartbeat erase that video candidate.
+    if (tab.activeMediaContext?.provider === 'douyin') return;
+    clearMediaCandidatesForTab(tab.id);
+    if (tab.id === state.activeTabId) renderCandidates();
+    return;
+  }
+  const canonicalUrl = safeActiveMediaUrl(payload?.canonicalUrl) || tab.url;
+  const page = MEDIA_RULES?.classifyMediaPage?.(canonicalUrl);
+  const mediaId = String(payload?.mediaId || '');
+  if (page?.provider !== provider || page?.mediaId !== mediaId) return;
+  const images = (Array.isArray(payload?.images) ? payload.images : [])
+    .map((image, index) => {
+      const url = safeActiveMediaUrl(image?.url);
+      if (!url) return null;
+      const requestedExtension = String(image?.extension || '').toLowerCase();
+      return {
+        id: String(image?.id || `image-${index + 1}`).slice(0, 100),
+        assetType: 'image',
+        assetRole: 'gallery',
+        extension: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif'].includes(requestedExtension)
+          ? (requestedExtension === 'jpeg' ? 'jpg' : requestedExtension)
+          : 'jpg',
+        url,
+        width: safePositiveInteger(image?.width),
+        height: safePositiveInteger(image?.height),
+        name: String(image?.name || text('imageNumber', { index: index + 1 })).slice(0, 80),
+      };
+    })
+    .filter(Boolean)
+    .filter((image, index, all) => all.findIndex((other) => other.url === image.url) === index)
+    .slice(0, 30);
+  if (!images.length) return;
+  tab.douyinImagePostActive = true;
+  tab.douyinImageMediaId = mediaId;
+  tab.activeMediaContext = null;
+  tab.activeMediaExtractionKey = null;
+  tab.activeMediaNetworkCandidates = [];
+  state.mediaCollectionsByTabId[tab.id] = [];
+  state.mediaModeByTabId[tab.id] = 'current';
+  state.selectedBatchCandidateIdsByTabId[tab.id] = [];
+  const thumbnailUrl = images[0]?.url || safeActiveMediaUrl(payload?.thumbnailUrl, 8192);
+  const title = String(payload?.title || tab.title || '抖音图文').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const candidate = {
+    id: `douyin-${mediaId}`,
+    webContentsId: tab.webContentsId,
+    url: page.normalizedUrl,
+    pageUrl: page.normalizedUrl,
+    provider,
+    mediaId,
+    fileName: title,
+    title,
+    kind: 'image',
+    thumbnailUrl,
+    extension: images[0]?.extension || 'jpg',
+    width: images[0]?.width || null,
+    height: images[0]?.height || null,
+    resolution: null,
+    variants: [],
+    hasAudio: false,
+    hasVideo: false,
+    assets: { audio: [], images, subtitles: [] },
+    isRecommended: true,
+    downloadStrategy: 'asset-list',
+    sourceClient: 'douyin-page',
+    metadataSource: 'douyin-page',
+    detectedAt: new Date().toISOString(),
+  };
+  setMediaCandidatesForTab(tab.id, [candidate]);
+  if (tab.id === state.activeTabId) renderCandidates();
+}
+
 function enrichActiveMediaContextFromNetwork(tab, context) {
   if (!tab || !context || context.directUrl) return context;
   const selected = (tab.activeMediaNetworkCandidates || [])
@@ -4190,6 +4335,13 @@ function handleMediaCollection(tab, payload) {
   if (!tab || !state.tabs.includes(tab)) return;
   const provider = tabProvider(tab) || String(payload?.provider || '');
   if (!provider || payload?.provider !== provider) return;
+  if (provider === 'douyin' && tab.douyinImagePostActive === true) {
+    state.mediaCollectionsByTabId[tab.id] = [];
+    state.mediaModeByTabId[tab.id] = 'current';
+    state.selectedBatchCandidateIdsByTabId[tab.id] = [];
+    if (tab.id === state.activeTabId) renderCandidates();
+    return;
+  }
   const pageOrigin = (() => {
     try { return new URL(tab.url).origin; } catch { return ''; }
   })();
@@ -4333,6 +4485,8 @@ function resetTabMediaForNavigation(tab) {
   tab.lastEnrichedUrl = null;
   tab.activeMediaContext = null;
   tab.activeMediaExtractionKey = null;
+  tab.douyinImagePostActive = false;
+  tab.douyinImageMediaId = '';
   tab.activeMediaNetworkCandidates = [];
   state.mediaCollectionsByTabId[tab.id] = [];
   delete state.mediaModeByTabId[tab.id];
@@ -4386,6 +4540,7 @@ function addCandidate(candidate) {
   const tabId = mediaTabIdForCandidate(candidate);
   if (!tabId) return;
   const tab = state.tabs.find((item) => item.id === tabId);
+  if (tabProvider(tab) === 'douyin' && tab.douyinImagePostActive === true) return;
   if (candidate.hiddenForActiveMedia === true) {
     const retained = tab?.activeMediaNetworkCandidates || [];
     if (tab) {
@@ -4955,6 +5110,7 @@ function candidateKindLabel(candidate) {
   const kind = candidateKind(candidate);
   if (kind === 'audio') return text('audioKind');
   if (kind === 'playlist') return text('playlistKind');
+  if (kind === 'image') return text('assetImage');
   return text('videoKind');
 }
 
@@ -4978,6 +5134,7 @@ function candidateIcon(candidate) {
   const kind = candidateKind(candidate);
   if (kind === 'audio') return 'headset';
   if (kind === 'playlist') return 'document';
+  if (kind === 'image') return 'view';
   return 'video-play';
 }
 
@@ -5111,6 +5268,10 @@ function renderCandidateRow(candidate) {
   const assets = requiresRecording ? [] : candidateAssetOptions(candidate);
   const galleryImages = assets.filter((asset) => asset.assetType === 'image' && asset.assetRole === 'gallery');
   const imageCollection = !requiresRecording && candidate.kind === 'image' && galleryImages.length > 0;
+  const imageDownloadLabel = galleryImages.length > 1
+    ? text('downloadAllImages', { count: galleryImages.length })
+    : text('downloadImage');
+  const downloadLabel = candidate.kind === 'image' ? imageDownloadLabel : text('downloadVideo');
   const hasDownloadOptions = variants.length > 1 || assets.length > 0;
   const expanded = hasDownloadOptions && isCandidateExpanded(candidate.id);
   const variantRows = expanded
@@ -5138,7 +5299,7 @@ function renderCandidateRow(candidate) {
       <div class="sniffer-resource-download-actions">
         ${requiresRecording
           ? `<button class="sniffer-resource-recording" type="button" data-record-candidate="${escapeHtml(candidate.id)}">${iconSvg('lock')}<span>${text('recordingRequired')}</span></button>`
-          : `<button class="sniffer-resource-download${hasDownloadOptions ? ' has-variants' : ''}" type="button" ${imageCollection ? `data-download-all-images="${escapeHtml(candidate.id)}"` : `data-download-candidate="${escapeHtml(candidate.id)}"`}>${iconSvg('download')}<span>${imageCollection ? text('downloadAllImages', { count: galleryImages.length }) : text('downloadVideo')}</span></button>
+            : `<button class="sniffer-resource-download${hasDownloadOptions ? ' has-variants' : ''}" type="button" ${imageCollection ? `data-download-all-images="${escapeHtml(candidate.id)}"` : `data-download-candidate="${escapeHtml(candidate.id)}"`}>${iconSvg('download')}<span>${downloadLabel}</span></button>
             ${hasDownloadOptions ? `<button class="sniffer-resource-split-toggle${expanded ? ' is-expanded' : ''}" type="button" data-toggle-candidate-variants="${escapeHtml(candidate.id)}" title="${text(expanded ? 'hideVariants' : 'showVariants')}" aria-label="${text(expanded ? 'hideVariants' : 'showVariants')}" aria-expanded="${expanded}">${iconSvg(expanded ? 'arrow-up' : 'arrow-down')}</button>` : ''}`}
       </div>
       ${variantRows}
@@ -5150,7 +5311,7 @@ function candidateAssetOptions(candidate) {
   const assets = candidate?.assets && typeof candidate.assets === 'object' ? candidate.assets : {};
   const options = [];
   if (Array.isArray(assets.audio) && assets.audio.length) {
-    options.push({ ...assets.audio[0], label: text('extractMp3'), detail: 'MP3 · 320 kbps' });
+    options.push({ ...assets.audio[0], label: 'MP3', detail: '', tooltip: text('extractMp3') });
   }
   if (Array.isArray(assets.images) && assets.images.length) {
     const gallery = assets.images.filter((asset) => asset?.assetRole === 'gallery');
@@ -5161,8 +5322,27 @@ function candidateAssetOptions(candidate) {
         detail: String(asset.extension || 'JPG').toUpperCase(),
       }));
     } else {
-      options.push({ ...assets.images[0], label: text('downloadCover'), detail: String(assets.images[0].extension || 'JPG').toUpperCase() });
+      const cover = assets.images[0];
+      const previewOnly = /^data:image\//i.test(String(cover?.url || ''));
+      options.push({
+        ...cover,
+        previewOnly,
+        label: previewOnly ? text('videoFirstFrame') : text('downloadCover'),
+        detail: String(cover.extension || 'JPG').toUpperCase(),
+      });
     }
+  } else if (candidateKind(candidate) === 'video' && candidate.thumbnailUrl) {
+    const previewOnly = /^data:image\//i.test(String(candidate.thumbnailUrl));
+    options.push({
+      id: 'cover',
+      assetType: 'image',
+      assetRole: 'cover',
+      extension: 'jpg',
+      url: candidate.thumbnailUrl,
+      previewOnly,
+      label: previewOnly ? text('videoFirstFrame') : text('downloadCover'),
+      detail: 'JPG',
+    });
   }
   for (const subtitle of (Array.isArray(assets.subtitles) ? assets.subtitles : []).slice(0, 8)) {
     options.push({
@@ -5175,12 +5355,26 @@ function candidateAssetOptions(candidate) {
 }
 
 function renderCandidateAsset(candidate, asset, index) {
+  const isImageAsset = asset.assetType === 'image' && Boolean(asset.url);
+  const canDownload = !asset.previewOnly;
+  const assetLabel = asset.label || text('imageNumber', { index: index + 1 });
+  const assetDetail = asset.detail || '';
+  const preview = isImageAsset
+    ? `<span class="sniffer-resource-asset-thumb"><img src="${escapeHtml(asset.url)}" alt="${escapeHtml(assetLabel)}" loading="lazy" /><span class="sniffer-resource-asset-caption"><bdi>${escapeHtml(assetLabel)}</bdi></span></span>`
+    : `<span class="sniffer-resource-asset-icon" aria-hidden="true">${iconSvg(asset.assetType === 'subtitle' ? 'document' : (asset.assetType === 'audio' ? 'headset' : 'view'))}</span>`;
+  const content = isImageAsset ? preview : asset.assetType === 'audio'
+    ? `<span class="sniffer-resource-audio-compact">${preview}<strong>MP3</strong></span>`
+    : `
+    ${preview}
+    <span class="sniffer-resource-asset-copy"><strong><bdi>${escapeHtml(assetLabel)}</bdi></strong><span><bdi>${escapeHtml(assetDetail)}</bdi></span></span>
+  `;
+  const accessibleLabel = escapeHtml(asset.tooltip || `${assetLabel}${assetDetail ? ` · ${assetDetail}` : ''}`);
+  const control = canDownload
+    ? `<button class="sniffer-resource-variant-download" type="button" data-download-asset="${escapeHtml(candidate.id)}" data-asset-index="${index}" title="${accessibleLabel}" aria-label="${accessibleLabel}">${content}</button>`
+    : `<div class="sniffer-resource-variant-download is-preview-only" role="img" aria-label="${accessibleLabel}">${content}</div>`;
   return `
-    <div class="sniffer-resource-variant is-asset">
-      <button class="sniffer-resource-variant-download" type="button" data-download-asset="${escapeHtml(candidate.id)}" data-asset-index="${index}">
-        <strong><bdi>${escapeHtml(asset.label)}</bdi></strong>
-        <span><bdi>${escapeHtml(asset.detail || '')}</bdi></span>
-      </button>
+    <div class="sniffer-resource-variant is-asset${isImageAsset ? ' is-image-asset' : ''}${asset.assetType === 'audio' ? ' is-audio-asset' : ''}">
+      ${control}
     </div>
   `;
 }
@@ -5196,8 +5390,7 @@ function renderCandidateQuickAssets(candidate, assets) {
   return `
     <section class="sniffer-resource-quick-assets" aria-label="${escapeHtml(text('quickDownload'))}">
       <div class="sniffer-resource-option-heading">
-        <div class="sniffer-resource-option-label">${escapeHtml(text('quickDownload'))}</div>
-        <div class="sniffer-resource-storage-hint">${escapeHtml(text('assetStorageHint'))}</div>
+        <div class="sniffer-resource-option-label" title="${escapeHtml(text('assetStorageHint'))}">${iconSvg('folder-opened')}<span>${escapeHtml(text('quickDownloadLabel'))}</span></div>
       </div>
       ${candidate.subtitleDiscoveryPending === true ? `<div class="sniffer-resource-subtitle-status" role="status"><span aria-hidden="true"></span>${escapeHtml(text('subtitleDetecting'))}</div>` : ''}
       ${directAssets.length ? `<div class="sniffer-resource-quick-grid">${directAssets.map(({ asset, index }) => renderCandidateAsset(candidate, asset, index)).join('')}</div>` : ''}
@@ -5230,6 +5423,44 @@ function renderBatchCandidateRow(candidate, selected) {
     <input class="batch-candidate-checkbox" type="checkbox" data-batch-candidate="${escapeHtml(candidate.id)}" ${selected ? 'checked' : ''} />
     <span class="batch-candidate-title" title="${escapeHtml(candidateTitle(candidate))}"><bdi>${escapeHtml(candidateTitle(candidate))}</bdi></span>
   </label>`;
+}
+
+function candidateRenderSignature(candidate) {
+  const thumbnailUrl = String(candidate?.thumbnailUrl || '');
+  return {
+    id: candidate?.id || '',
+    title: candidateTitle(candidate),
+    kind: candidateKind(candidate),
+    thumbnailUrl: thumbnailUrl.startsWith('data:') ? `${thumbnailUrl.slice(0, 32)}:${thumbnailUrl.length}` : thumbnailUrl,
+    extension: candidate?.extension || '',
+    sizeBytes: candidateSize(candidate),
+    width: candidate?.width || null,
+    height: candidate?.height || null,
+    resolution: candidate?.resolution || null,
+    qualityLabel: candidate?.qualityLabel || '',
+    isRecommended: candidate?.isRecommended === true,
+    variants: candidateVariants(candidate).map((variant) => ({
+      url: variant.url,
+      formatId: variant.formatId || '',
+      resolution: candidateVariantResolution(variant),
+      sizeBytes: candidateSize(variant),
+      videoCodec: variant.videoCodec || '',
+    })),
+    assets: candidateAssetOptions(candidate).map((asset) => {
+      const assetUrl = String(asset.url || '');
+      return {
+        id: asset.id || '',
+        assetType: asset.assetType || '',
+        assetRole: asset.assetRole || '',
+        url: assetUrl.startsWith('data:') ? `${assetUrl.slice(0, 32)}:${assetUrl.length}` : assetUrl,
+        label: asset.label || '',
+        detail: asset.detail || '',
+        previewOnly: asset.previewOnly === true,
+      };
+    }),
+    selectedSubtitleAssetKey: state.selectedSubtitleAssetKeysByCandidateId[candidate?.id] || '',
+    subtitleDiscoveryPending: candidate?.subtitleDiscoveryPending === true,
+  };
 }
 
 function renderCandidates() {
@@ -5269,6 +5500,14 @@ function renderCandidates() {
   const rows = mediaMode === 'batch'
     ? activeCandidates
     : (state.browserSideTab === 'recommend' ? recommendedCandidates.slice(0, 1) : activeCandidates);
+  const renderSignature = JSON.stringify([
+    mediaMode,
+    state.browserSideTab,
+    [...(state.expandedCandidateIdsByTabId[state.activeTabId] || [])].sort(),
+    [...selectedBatch].sort(),
+    rows.map(candidateRenderSignature),
+  ]);
+  const candidateListNeedsRender = els.candidateList.dataset.renderSignature !== renderSignature;
   els.recommend.childNodes[0].textContent = `${text('recommend')} `;
   els.allMedia.childNodes[0].textContent = `${text('all')} `;
   els.recommendCount.textContent = String(recommendedCandidates.length);
@@ -5279,9 +5518,11 @@ function renderCandidates() {
   els.allMedia.classList.toggle('active', state.browserSideTab === 'all');
   els.recommend.classList.toggle('is-active', state.browserSideTab === 'recommend');
   els.allMedia.classList.toggle('is-active', state.browserSideTab === 'all');
+  if (!candidateListNeedsRender) return;
   if (!rows.length) {
     const emptyMessage = state.browserSideTab === 'recommend' && activeCandidates.length > 0 ? text('suspectedVideosFound') : text('scanning');
     els.candidateList.innerHTML = `<div class="media-empty"><img class="app-empty-image is-compact" src="./assets/vidogo-empty.png" alt="" /><p>${escapeHtml(emptyMessage === text('scanning') ? text('noMedia') : emptyMessage)}</p></div>`;
+    els.candidateList.dataset.renderSignature = renderSignature;
     return;
   }
   if (focusedSubtitleSelect
@@ -5291,6 +5532,7 @@ function renderCandidates() {
   els.candidateList.innerHTML = rows.map((item) => mediaMode === 'batch'
     ? renderBatchCandidateRow(item, selectedBatch.has(item.id))
     : renderCandidateRow(item)).join('');
+  els.candidateList.dataset.renderSignature = renderSignature;
   els.candidateList.querySelectorAll('.sniffer-resource-thumbnail img').forEach((image) => {
     image.addEventListener('error', () => {
       const row = image.closest('[data-candidate]');
@@ -5454,13 +5696,17 @@ function candidateSourceGroupId(candidate) {
 async function startCandidateAssetDownload(candidate, asset, options = {}) {
   const pageUrl = candidate?.pageUrl || candidate?.url;
   if (!pageUrl) return null;
+  const useDouyinBrowserDownload = asset?.assetType === 'image'
+    && candidate?.provider === 'douyin'
+    && candidate?.sourceClient === 'douyin-page'
+    && Number(candidate?.webContentsId) > 0;
   const common = {
     ...candidate,
     url: pageUrl,
     pageUrl,
-    sourceClient: 'yt-dlp',
-    downloadStrategy: 'merge',
-    directDownload: false,
+    sourceClient: useDouyinBrowserDownload ? 'douyin-page' : 'yt-dlp',
+    downloadStrategy: useDouyinBrowserDownload ? 'direct' : 'merge',
+    directDownload: useDouyinBrowserDownload,
     sourceGroupId: candidateSourceGroupId(candidate),
     assetType: asset.assetType,
     assetRole: asset.assetRole,
@@ -8896,8 +9142,11 @@ async function runRendererSelfTest() {
     url: mediaTestTab.url,
     activeMediaContext: mediaTestTab.activeMediaContext,
     activeMediaExtractionKey: mediaTestTab.activeMediaExtractionKey,
+    douyinImagePostActive: mediaTestTab.douyinImagePostActive,
+    douyinImageMediaId: mediaTestTab.douyinImageMediaId,
     activeMediaNetworkCandidates: mediaTestTab.activeMediaNetworkCandidates,
     candidates: [...mediaCandidatesForTab(mediaTestTabId)],
+    expandedCandidateIds: [...(state.expandedCandidateIdsByTabId[mediaTestTabId] || [])],
   };
   mediaTestTab.url = 'https://www.douyin.com/jingxuan?modal_id=7662233163963387177';
   mediaTestTab.activeMediaContext = {
@@ -8915,6 +9164,8 @@ async function runRendererSelfTest() {
     variants: [],
   };
   mediaTestTab.activeMediaExtractionKey = 'douyin:7662233163963387177';
+  mediaTestTab.douyinImagePostActive = false;
+  mediaTestTab.douyinImageMediaId = '';
   mediaTestTab.activeMediaNetworkCandidates = [];
   setMediaCandidatesForTab(mediaTestTabId, [activeMediaPlaceholder(mediaTestTab, mediaTestTab.activeMediaContext)]);
   addCandidate({
@@ -8948,10 +9199,93 @@ async function runRendererSelfTest() {
   renderCandidates();
   assert(Boolean(els.candidateList.querySelector('[data-download-all-images="xiaohongshu-6a768d1600000003202326a"]')),
     'Xiaohongshu image note did not expose its all-image action');
+  mediaTestTab.url = 'https://www.douyin.com/note/7475222395431189227';
+  handleDouyinMediaContext(mediaTestTab, {
+    provider: 'douyin',
+    mediaId: '7475222395431189227',
+    canonicalUrl: mediaTestTab.url,
+    title: 'Douyin image note',
+    images: [
+      { id: 'image-1', assetType: 'image', assetRole: 'gallery', extension: 'jpg', url: 'https://p3-sign.douyinpic.com/smoke/image-1.jpg', name: '图片 1' },
+      { id: 'image-2', assetType: 'image', assetRole: 'gallery', extension: 'jpg', url: 'https://p3-sign.douyinpic.com/smoke/image-2.jpg', name: '图片 2' },
+      { id: 'image-3', assetType: 'image', assetRole: 'gallery', extension: 'jpg', url: 'https://p3-sign.douyinpic.com/smoke/image-3.jpg', name: '图片 3' },
+    ],
+  });
+  const douyinGalleryCandidate = mediaCandidatesForTab(mediaTestTabId)[0];
+  assert(douyinGalleryCandidate?.provider === 'douyin'
+    && douyinGalleryCandidate.kind === 'image'
+    && candidateAssetOptions(douyinGalleryCandidate).length === 3,
+  'Douyin image-note assets were not preserved');
+  renderCandidates();
+  const douyinGalleryDownload = els.candidateList.querySelector('[data-download-all-images="douyin-7475222395431189227"]');
+  assert(Boolean(douyinGalleryDownload)
+    && douyinGalleryDownload.textContent.includes(text('downloadAllImages', { count: 3 })),
+    'Douyin image note did not expose its all-image action');
+  state.expandedCandidateIdsByTabId[mediaTestTabId] = [douyinGalleryCandidate.id];
+  renderCandidates();
+  assert(els.candidateList.querySelectorAll('.sniffer-resource-asset-thumb').length === 3,
+    'Douyin gallery expanded assets must render image thumbnails');
+  assert(mediaTestTab.douyinImagePostActive === true
+    && (state.mediaCollectionsByTabId[mediaTestTabId] || []).length === 0
+    && state.mediaModeByTabId[mediaTestTabId] === 'current',
+  'Douyin image notes must suppress unrelated batch collections');
+  handleMediaCollection(mediaTestTab, {
+    provider: 'douyin',
+    entries: [
+      { id: 'unrelated-video-1', canonicalUrl: 'https://www.douyin.com/video/1', title: 'Unrelated 1' },
+      { id: 'unrelated-video-2', canonicalUrl: 'https://www.douyin.com/video/2', title: 'Unrelated 2' },
+    ],
+  });
+  assert((state.mediaCollectionsByTabId[mediaTestTabId] || []).length === 0,
+    'Douyin image notes must reject later unrelated collection heartbeats');
+  addCandidate({
+    id: 'douyin-unrelated-after-gallery',
+    url: 'https://v3-dy.example.com/video/tos/unrelated.mp4',
+    pageUrl: mediaTestTab.url,
+    provider: 'douyin',
+    kind: 'video',
+    mime: 'video/mp4',
+    webContentsId: mediaTestTab.webContentsId,
+  });
+  assert(mediaCandidatesForTab(mediaTestTabId).length === 1
+    && mediaCandidatesForTab(mediaTestTabId)[0]?.id === 'douyin-7475222395431189227',
+  'Douyin image notes must reject unrelated video candidates');
+  const videoCoverCandidate = {
+    id: 'video-cover-fallback',
+    webContentsId: mediaTestTab.webContentsId,
+    url: mediaTestTab.url,
+    pageUrl: mediaTestTab.url,
+    provider: 'douyin',
+    mediaId: '7662233163963387177',
+    title: 'Douyin video cover fallback',
+    kind: 'video',
+    thumbnailUrl: 'data:image/jpeg;base64,smoke',
+    extension: 'mp4',
+    assets: {
+      audio: [{ id: 'audio-mp3', assetType: 'audio', assetRole: 'derived', extension: 'mp3', generated: true }],
+      images: [],
+      subtitles: [],
+    },
+    variants: [],
+    isRecommended: true,
+    downloadStrategy: 'direct',
+    sourceClient: 'douyin-page',
+  };
+  setMediaCandidatesForTab(mediaTestTabId, [videoCoverCandidate]);
+  state.expandedCandidateIdsByTabId[mediaTestTabId] = [videoCoverCandidate.id];
+  renderCandidates();
+  const videoCoverPreview = els.candidateList.querySelector('.sniffer-resource-variant-download.is-preview-only');
+  assert(Boolean(videoCoverPreview?.querySelector('.sniffer-resource-asset-thumb img'))
+    && videoCoverPreview.textContent.includes(text('videoFirstFrame'))
+    && !videoCoverPreview.hasAttribute('data-download-asset'),
+  'Video candidates without a remote cover must show a first-frame preview without queueing it as a download');
   mediaTestTab.url = savedMediaTestTabState.url;
   mediaTestTab.activeMediaContext = savedMediaTestTabState.activeMediaContext;
   mediaTestTab.activeMediaExtractionKey = savedMediaTestTabState.activeMediaExtractionKey;
+  mediaTestTab.douyinImagePostActive = savedMediaTestTabState.douyinImagePostActive;
+  mediaTestTab.douyinImageMediaId = savedMediaTestTabState.douyinImageMediaId;
   mediaTestTab.activeMediaNetworkCandidates = savedMediaTestTabState.activeMediaNetworkCandidates;
+  state.expandedCandidateIdsByTabId[mediaTestTabId] = savedMediaTestTabState.expandedCandidateIds;
   setMediaCandidatesForTab(mediaTestTabId, savedMediaTestTabState.candidates);
   renderCandidates();
   const selfTestDownloadRect = els.candidateList.querySelector('.sniffer-resource-download.has-variants')?.getBoundingClientRect();

@@ -1,5 +1,6 @@
 const { ipcRenderer } = require('electron');
 const { installRecorderToolbar } = require('./recorder-toolbar');
+const { extractDouyinImages, mergeDouyinImages, normalizeDouyinImages } = require('./douyin-gallery');
 
 function installChromeIdentityHints() {
   const original = navigator.userAgentData;
@@ -278,6 +279,30 @@ function activeVideoElement(scope = document) {
   }).filter(Boolean).sort((left, right) => right.score - left.score)[0]?.video || null;
 }
 
+function videoFrameDataUrl(video) {
+  if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return '';
+  if (typeof video.__vidogoFrameThumbnail === 'string' && video.__vidogoFrameThumbnail) {
+    return video.__vidogoFrameThumbnail;
+  }
+  try {
+    const maxWidth = 320;
+    const scale = Math.min(1, maxWidth / video.videoWidth);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+    const context = canvas.getContext('2d', { alpha: false });
+    if (!context) return '';
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.76);
+    video.__vidogoFrameThumbnail = dataUrl.length <= 512_000 ? dataUrl : '';
+    return video.__vidogoFrameThumbnail;
+  } catch {
+    // Cross-origin video frames can taint the canvas. The caller keeps the
+    // original poster/cover fallback when that happens.
+    return '';
+  }
+}
+
 function firstMediaUrl(value) {
   if (typeof value === 'string' && /^https?:/i.test(value)) return value;
   if (!value || typeof value !== 'object') return '';
@@ -517,13 +542,14 @@ function tiktokActiveMediaSnapshot() {
   const width = Number(video.videoWidth || 0);
   const height = Number(video.videoHeight || 0);
   const resolution = Math.min(width || height, height || width) || 0;
+  const frameThumbnail = videoFrameDataUrl(video);
   return {
     provider: 'tiktok',
     mediaId,
     canonicalUrl,
     title,
     thumbnailUrl: (/^https?:/i.test(poster) ? poster : thumbnail) || reactItem?.thumbnailUrl
-      || (/^https?:/i.test(metaThumbnail) ? metaThumbnail : ''),
+      || (/^https?:/i.test(metaThumbnail) ? metaThumbnail : '') || frameThumbnail,
     directUrl,
     width,
     height,
@@ -584,12 +610,13 @@ function douyinActiveMediaSnapshot() {
   const width = Number(video.videoWidth || 0);
   const height = Number(video.videoHeight || 0);
   const resolution = Math.min(width || height, height || width) || 0;
+  const frameThumbnail = videoFrameDataUrl(video);
   return {
     provider: 'douyin',
     mediaId,
     canonicalUrl,
     title: String(title).replace(/\s+/g, ' ').trim().slice(0, 300),
-    thumbnailUrl: /^https?:/i.test(poster) ? poster : (/^https?:/i.test(metaThumbnail) ? metaThumbnail : visibleImageUrl(scope)),
+    thumbnailUrl: /^https?:/i.test(poster) ? poster : (/^https?:/i.test(metaThumbnail) ? metaThumbnail : (visibleImageUrl(scope) || frameThumbnail)),
     directUrl,
     width,
     height,
@@ -610,6 +637,134 @@ function douyinActiveMediaSnapshot() {
       sourceClient: 'douyin-page',
     }] : [],
     playing: !video.paused && !video.ended,
+  };
+}
+
+function douyinTargetMediaId() {
+  const modalId = new URLSearchParams(location.search).get('modal_id') || '';
+  return location.pathname.match(/^\/(?:video|note)\/(\d+)/i)?.[1]
+    || (/^\d{12,}$/.test(modalId) ? modalId : '');
+}
+
+function douyinReactFiberForNode(node) {
+  for (let current = node; current; current = current.parentElement) {
+    const key = Object.keys(current).find((name) => name.startsWith('__reactFiber'));
+    if (key) return current[key];
+  }
+  return null;
+}
+
+function douyinImagePostItem(targetId, nodes = []) {
+  const fibers = nodes.map((node) => douyinReactFiberForNode(node)).filter(Boolean);
+  const roots = [
+    window.__INITIAL_STATE__, window.__INITIAL_SSR_STATE__, window.__ROUTER_DATA__,
+    window._ROUTER_DATA, window.__NEXT_DATA__, window.__NUXT__,
+    window.__UNIVERSAL_DATA_FOR_REHYDRATION__, window.__SSR_DATA__,
+    window.__INITIAL_DATA__, window.SIGI_STATE,
+  ].filter(Boolean);
+  const seen = new WeakSet();
+  let visited = 0;
+  let result = null;
+  const scan = (value, depth) => {
+    if (result || !value || typeof value !== 'object' || seen.has(value) || depth > 10 || visited >= 18_000) return;
+    seen.add(value);
+    visited += 1;
+    const candidateId = String(value.awemeId || value.aweme_id || value.itemId || value.item_id || value.id || '');
+    if (candidateId === targetId) {
+      const images = extractDouyinImages(value);
+      const awemeType = Number(value.awemeType || value.aweme_type || value.type || 0);
+      if (images.length || [2, 68, 150].includes(awemeType)) {
+        result = { item: value, images };
+        return;
+      }
+    }
+    for (const key of Object.keys(value).slice(0, 180)) {
+      if (/^(?:return|child|sibling|stateNode|_owner|ref|window|document|ownerDocument)$/i.test(key)) continue;
+      let child;
+      try { child = value[key]; } catch { continue; }
+      scan(child, depth + 1);
+      if (result) return;
+    }
+  };
+  for (const fiber of fibers) {
+    for (let current = fiber, level = 0; current && level < 40 && !result; current = current.return, level += 1) {
+      scan(current.memoizedProps, 0);
+      scan(current.pendingProps, 0);
+      scan(current.memoizedState, 0);
+    }
+  }
+  for (const root of roots) {
+    scan(root, 0);
+    if (result) break;
+  }
+  return result;
+}
+
+function douyinGalleryDomImages(scope = document) {
+  const selectors = [
+    'img[src]', 'img[data-src]', 'img[data-original]',
+    '[class*="swiper" i] img', '[class*="carousel" i] img',
+    '[class*="image" i] img', '[class*="note" i] img',
+  ];
+  const elements = [...new Set([
+    ...(scope.matches?.('img') ? [scope] : []),
+    ...selectors.flatMap((selector) => Array.from(scope.querySelectorAll?.(selector) || [])),
+  ])];
+  return normalizeDouyinImages(elements.map((image) => {
+    const url = String(image.currentSrc || image.src || image.getAttribute('data-src')
+      || image.getAttribute('data-original') || image.getAttribute('data-lazy-src')
+      || image.getAttribute('data-url') || '').trim();
+    if (!url) return null;
+    const rect = image.getBoundingClientRect();
+    const style = getComputedStyle(image);
+    const marker = `${image.className || ''} ${image.alt || ''}`;
+    const width = Number(image.naturalWidth || image.width || rect.width || 0);
+    const height = Number(image.naturalHeight || image.height || rect.height || 0);
+    if (style.display === 'none' || style.visibility === 'hidden') return null;
+    if (/(?:avatar|profile|head|icon|logo|emoji|qrcode)/i.test(marker) && width < 500 && height < 500) return null;
+    if (width && height && (width < 320 || height < 320)) return null;
+    return { url, width, height };
+  }).filter(Boolean));
+}
+
+function douyinImagePostSnapshot() {
+  const host = location.hostname.toLowerCase();
+  if (host !== 'douyin.com' && !host.endsWith('.douyin.com')) return null;
+  const mediaId = douyinTargetMediaId();
+  if (!mediaId) return null;
+  const largeImage = Array.from(document.querySelectorAll('img')).map((image) => {
+    const rect = image.getBoundingClientRect();
+    return { image, area: visibleArea(rect) };
+  }).filter((entry) => entry.area >= 20_000).sort((left, right) => right.area - left.area)[0]?.image || null;
+  const scope = largeImage?.closest?.('[class*="swiper" i], [class*="carousel" i], [data-e2e*="image" i], [data-e2e*="post" i], [data-e2e*="detail" i], [class*="note" i], [class*="detail" i], [class*="modal" i]')
+    || largeImage?.parentElement || document;
+  const stateItem = douyinImagePostItem(mediaId, [largeImage].filter(Boolean));
+  const stateImages = stateItem?.images || [];
+  const domImages = douyinGalleryDomImages(scope);
+  const fallbackImages = domImages.length >= stateImages.length ? domImages : douyinGalleryDomImages(document);
+  const images = normalizeDouyinImages([...stateImages, ...fallbackImages]);
+  // A Douyin video post exposes its poster as a large <img> too. The image
+  // reporter must yield to the visible player, even when the React state
+  // lookup did not reach the matching aweme object yet.
+  const video = activeVideoElement(scope) || activeVideoElement();
+  const item = stateItem?.item || {};
+  const stateHasVideo = Boolean(item.video || item.videoInfo || item.video_info);
+  // A video post also exposes its poster/cover through the same image fields.
+  // Do not let that single poster turn a normal video into an image note.
+  if (!images.length || video || stateHasVideo) return null;
+  const metaTitle = document.querySelector('meta[property="og:title"]')?.content || '';
+  const title = String(item.desc || item.description || item.title || textFrom(scope, [
+    '[data-e2e="video-desc"]', '[class*="desc" i]', '[class*="title" i]', 'h1', 'h2',
+  ]) || metaTitle || document.title || '抖音图文').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const thumbnailUrl = images[0]?.url || String(document.querySelector('meta[property="og:image"]')?.content || '').trim();
+  return {
+    provider: 'douyin',
+    mediaId,
+    canonicalUrl: location.href,
+    title,
+    thumbnailUrl,
+    images,
+    kind: 'image',
   };
 }
 
@@ -926,15 +1081,59 @@ function installActiveMediaReporter() {
   if (window.__vidogoActiveMediaReporter) return;
   let lastSignature = '';
   let timer = 0;
+  const douyinGalleryCache = new Map();
+  const douyinImageSnapshotWithCache = (activeVideoMediaId = '') => {
+    const snapshot = douyinImagePostSnapshot();
+    const mediaId = String(snapshot?.mediaId || douyinTargetMediaId() || '');
+    if (!mediaId) {
+      douyinGalleryCache.clear();
+      return snapshot;
+    }
+    if (activeVideoMediaId && mediaId === activeVideoMediaId) {
+      douyinGalleryCache.delete(mediaId);
+      return null;
+    }
+    // The active-video probe can briefly miss a player while Douyin rebuilds
+    // the modal. Do not reuse a cached gallery during that window, otherwise
+    // the video's poster can be promoted back into an image candidate.
+    if (!snapshot && activeVideoElement()) {
+      douyinGalleryCache.delete(mediaId);
+      return null;
+    }
+    const cached = douyinGalleryCache.get(mediaId) || [];
+    if (snapshot?.images?.length) {
+      const images = mergeDouyinImages(cached, snapshot.images);
+      douyinGalleryCache.delete(mediaId);
+      douyinGalleryCache.set(mediaId, images);
+      while (douyinGalleryCache.size > 8) douyinGalleryCache.delete(douyinGalleryCache.keys().next().value);
+      return { ...snapshot, images };
+    }
+    if (cached.length) {
+      return {
+        provider: 'douyin',
+        mediaId,
+        canonicalUrl: location.href,
+        title: document.title || '抖音图文',
+        thumbnailUrl: cached[0]?.url || '',
+        images: cached,
+        kind: 'image',
+      };
+    }
+    return null;
+  };
   const report = () => {
     timer = 0;
     updateVerificationPageTheme();
     const snapshot = tiktokActiveMediaSnapshot() || douyinActiveMediaSnapshot();
+    const douyinImageSnapshot = douyinImageSnapshotWithCache(
+      snapshot?.provider === 'douyin' ? String(snapshot.mediaId || '') : '',
+    );
     const stockSnapshot = stockActiveMediaSnapshot();
     const xiaohongshuSnapshot = xiaohongshuMediaSnapshot();
     const collection = collectionMediaSnapshot();
     const signature = JSON.stringify([
       snapshot?.provider || '', snapshot?.mediaId || '', snapshot?.title || '', snapshot?.thumbnailUrl || '', snapshot?.directUrl || '', snapshot?.playing || false,
+      douyinImageSnapshot?.mediaId || '', ...(douyinImageSnapshot?.images || []).map((entry) => entry.url),
       collection?.provider || '', ...(collection?.entries || []).map((entry) => entry.canonicalUrl),
       stockSnapshot?.provider || '', stockSnapshot?.canonicalUrl || '', ...(stockSnapshot?.variants || []).map((entry) => entry.url),
       xiaohongshuSnapshot?.mediaId || '', xiaohongshuSnapshot?.directUrl || '', ...(xiaohongshuSnapshot?.images || []).map((entry) => entry.url),
@@ -955,6 +1154,7 @@ function installActiveMediaReporter() {
     ipcRenderer.sendToHost('vidogo:media-collection', collection || { provider: providerSiteName(), entries: [] });
     ipcRenderer.sendToHost('vidogo:stock-media', stockSnapshot || { provider: providerSiteName(), cleared: true });
     ipcRenderer.sendToHost('vidogo:xiaohongshu-media', xiaohongshuSnapshot || { provider: providerSiteName(), cleared: true });
+    ipcRenderer.sendToHost('vidogo:douyin-media', douyinImageSnapshot || { provider: providerSiteName(), cleared: true });
   };
   const schedule = () => {
     if (timer) return;

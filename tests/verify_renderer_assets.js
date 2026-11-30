@@ -278,6 +278,37 @@ for (const token of ['xiaohongshuMediaSnapshot', 'xiaohongshuContentImages', "vi
   assert(webviewPreload.includes(token) || app.includes(token), `Xiaohongshu image-note integration token missing: ${token}`);
 }
 assert(app.includes('data-download-all-images') && app.includes('startCandidateImageBatchDownload'), 'Xiaohongshu image posts must support all-image downloads');
+for (const token of ['douyinImagePostSnapshot', 'douyinImagePostItem', "vidogo:douyin-media", 'handleDouyinMediaContext']) {
+  assert(webviewPreload.includes(token) || app.includes(token), `Douyin image-note integration token missing: ${token}`);
+}
+assert(webviewPreload.includes('douyinGalleryCache') && webviewPreload.includes('mergeDouyinImages'),
+  'Douyin carousel images must be retained across DOM virtualization');
+assert(app.includes("sourceClient: useDouyinBrowserDownload ? 'douyin-page' : 'yt-dlp'")
+  && app.includes('candidate?.provider === \'douyin\''), 'Douyin gallery images must retain a browser-backed download route');
+assert(app.includes('douyinImagePostActive')
+  && app.includes('Douyin image notes must suppress unrelated batch collections')
+  && app.includes("if (kind === 'image') return text('assetImage')")
+  && app.includes('sniffer-resource-asset-thumb'),
+  'Douyin image-note UI must isolate the current gallery and label it as an image');
+assert(app.includes('videoFirstFrame') && app.includes('safeThumbnailUrl')
+  && app.includes('sniffer-resource-variant-download is-preview-only')
+  && webviewPreload.includes('videoFrameDataUrl'),
+  'Video quick assets must expose a cover thumbnail and a first-frame preview fallback');
+assert(webviewPreload.includes('activeVideoElement(scope) || activeVideoElement()')
+  && webviewPreload.includes('if (!images.length || video || stateHasVideo) return null')
+  && app.includes('const hasVideoSignal = Boolean('),
+  'Douyin video posts must take priority over false-positive gallery detection');
+assert(!app.includes('sniffer-resource-asset-format-corner') && !css.includes('.sniffer-resource-asset-format-corner')
+  && !app.includes('sniffer-resource-asset-type-dot') && !css.includes('.sniffer-resource-asset-type-dot')
+  && css.includes('.sniffer-resource-asset-caption'),
+  'Image quick assets must keep the thumbnail clean without a format marker');
+assert(app.includes('quickDownloadLabel') && app.includes('sniffer-resource-audio-compact')
+  && css.includes('.sniffer-resource-quick-grid .sniffer-resource-variant.is-audio-asset'),
+  'Quick asset controls must keep MP3 compact and move the explanatory copy into a tooltip');
+assert(main.includes("job.task.sourceClient === 'douyin-page'")
+  && main.includes("job.task.assetType === 'image'")
+  && main.includes('spawnDirectDownloadJob(job)'),
+  'Douyin gallery images must use the resilient direct download path');
 assert(main.includes("ipcMain.handle('system:get-network-speed'") && preload.includes('getSystemNetworkSpeed') && app.includes('startSystemNetworkSpeedPolling'), 'System network-speed monitoring is incomplete');
 assert(html.includes('网络速度') && !html.includes('当前下载总速度'), 'Browser status bar must describe total network speed rather than only download speed');
 assert(app.includes('resetTabMediaForNavigation') && app.includes('candidateMatchesTabPage'), 'Page navigation must clear stale media and reject candidates from the previous page');

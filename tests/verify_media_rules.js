@@ -20,6 +20,7 @@ const supportedPages = [
   ['https://player.vimeo.com/video/76979871', 'vimeo'],
   ['https://www.tiktok.com/@scout2015/video/6718335390845095173', 'tiktok'],
   ['https://www.douyin.com/jingxuan?modal_id=7662233163963387177', 'douyin'],
+  ['https://www.douyin.com/note/7475222395431189227', 'douyin'],
   ['https://www.xiaohongshu.com/explore/6a768d1600000003202326a', 'xiaohongshu'],
   ['https://www.xiaohongshu.com/discovery/item/6a768d1600000003202326a', 'xiaohongshu'],
   ['https://www.instagram.com/reel/ABC_def-123/', 'instagram'],

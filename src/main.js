@@ -3359,6 +3359,14 @@ function pumpDownloadQueue() {
         spawnBrowserDownloadJob(job);
       } else if (job.task.directDownload
         && job.task.sourceClient === 'douyin-page'
+        && job.task.assetType === 'image') {
+        // Douyin image CDNs can transiently report a browser download as
+        // cancelled even though the signed URL is valid. Use the app-owned
+        // request path for gallery images so Cookie/Referer headers and the
+        // retryable stream are controlled by the download engine.
+        spawnDirectDownloadJob(job);
+      } else if (job.task.directDownload
+        && job.task.sourceClient === 'douyin-page'
         && job.task.webContentsId) {
         spawnBrowserDownloadJob(job);
       } else if (job.task.directDownload
