@@ -139,15 +139,6 @@ const MEDIA_MIME_PREFIXES = [
   'application/dash+xml',
 ];
 
-// Some Windows systems crash Electron's GPU process before the first window
-// can be created. Keep the Basic release usable there; Chromium will use its
-// software compositor and video decoder instead of exiting the whole app.
-// A pre-existing install directory can also inherit an AppContainer ACL that
-// prevents Chromium's GPU sandbox from initializing. The renderer remains
-// sandboxed; only the GPU child process sandbox is disabled as a compatibility
-// fallback for this legacy Basic release line.
-app.commandLine.appendSwitch('disable-gpu-sandbox');
-app.disableHardwareAcceleration();
 app.setPath('userData', USER_DATA_PATH);
 app.setPath('sessionData', SESSION_DATA_PATH);
 

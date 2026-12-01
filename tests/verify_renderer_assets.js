@@ -176,9 +176,7 @@ assert(app.includes('els.settingsConcurrency.disabled = unlimitedConcurrency || 
 assert(app.includes("els.settingsConcurrencyPlans.addEventListener('click', () => setSection('plans'))"), 'Concurrency plan action must navigate to the plans page');
 assert(main.includes('Math.min(10, concurrency)'), 'Main download queue must accept the VidBrowser 10-task limit');
 assert(main.includes('width: 1360') && main.includes('height: 860') && main.includes('minWidth: 980') && main.includes('minHeight: 680'), 'Main window dimensions must match VidBrowser');
-assert(main.includes("appendSwitch('disable-gpu-sandbox')")
-  && main.includes('app.disableHardwareAcceleration()')
-  && main.includes("appendSwitch('disable-gpu-shader-disk-cache')")
+assert(main.includes("appendSwitch('disable-gpu-shader-disk-cache')")
   && main.includes("appendSwitch('disable-accelerated-video-decode')"), 'Electron playback compatibility switches must match VidBrowser');
 assert(/\.download-actions-cell \.el-button\s*\{[^}]*display:\s*inline-flex[^}]*align-items:\s*center[^}]*justify-content:\s*center/s.test(css), 'Download row action icons must use a centered flex layout');
 assert(!html.includes('id="head-path"') && !app.includes('download-path-cell'), 'Download list must use the open-folder action instead of a redundant save-path column');
