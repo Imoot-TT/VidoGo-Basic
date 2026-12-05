@@ -1655,6 +1655,15 @@ function classifyBrowserWindowOpen(url, openerUrl = '') {
   return 'open-app-tab';
 }
 
+function isHttpNavigationUrl(url) {
+  try {
+    const parsed = new URL(String(url || '').trim());
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function shouldBlockRequest(rawUrl, resourceType) {
   if (isTrustedDirectMediaUrl(rawUrl)) return false;
   let parsed;
@@ -3396,6 +3405,13 @@ function resolveUrl(input) {
 app.setName(IS_SMOKE_TEST ? `${APP_NAME} Smoke ${process.pid}` : APP_NAME);
 app.setAppUserModelId(IS_SMOKE_TEST ? `${APP_ID}.smoke.${process.pid}` : APP_ID);
 app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
+// Some Windows installation locations inherit an AppContainer ACL that makes
+// Chromium's GPU sandbox initialization fail before the first BrowserWindow
+// exists. Disable only the GPU-process sandbox as a startup fallback; the
+// renderer and browser-process sandboxes remain enabled.
+if (process.platform === 'win32') {
+  app.commandLine.appendSwitch('disable-gpu-sandbox');
+}
 // Match VidBrowser's Windows playback compatibility profile. Hybrid/older GPU
 // drivers can decode YouTube audio while presenting a permanently black video
 // surface; Chromium's software decoder avoids that broken hardware path.
@@ -3442,9 +3458,27 @@ app.on('web-contents-created', (_event, contents) => {
     return { action: 'deny' };
   });
   contents.on('will-navigate', (event, url) => {
+    // Never hand custom protocols from an embedded site to Windows. Some
+    // pages advertise companion browsers such as bitbrowser://; Electron
+    // otherwise delegates those navigations to the shell and Windows keeps
+    // showing an "Get an app" dialog when the protocol is unregistered.
+    if (!isHttpNavigationUrl(url)) {
+      event.preventDefault();
+      return;
+    }
     if (!isGoogleLoginFromYouTube(url, contents.getURL())) return;
     event.preventDefault();
     void beginExternalYouTubeLogin().catch(() => null);
+  });
+  contents.on('will-redirect', (event, url) => {
+    if (!isHttpNavigationUrl(url)) event.preventDefault();
+  });
+  contents.on('will-frame-navigate', (event, url) => {
+    // A companion-browser link can be emitted by a nested frame rather than
+    // the page's main frame. Guard that path too; otherwise Chromium may hand
+    // the custom protocol to Windows even though main-frame navigation is
+    // blocked above.
+    if (!isHttpNavigationUrl(url)) event.preventDefault();
   });
   contents.once('destroyed', () => {
     finishRecordingsForSender(contents.id);

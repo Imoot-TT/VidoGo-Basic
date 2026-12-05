@@ -5700,9 +5700,23 @@ async function startCandidateAssetDownload(candidate, asset, options = {}) {
     && candidate?.provider === 'douyin'
     && candidate?.sourceClient === 'douyin-page'
     && Number(candidate?.webContentsId) > 0;
+  // The active Douyin card already contains the signed media URL used by the
+  // playing <video>. Passing the canonical page URL to yt-dlp for an MP3
+  // extraction makes it re-run the Douyin page extractor, which can reject a
+  // perfectly valid browser session with its "Fresh cookies" diagnostic.
+  // Feed yt-dlp the current signed media URL instead; the generic extractor
+  // downloads that browser-approved MP4 and FFmpegExtractAudio converts it to
+  // MP3. Keep the page URL as the referrer and project identity.
+  const useDouyinDirectAudio = asset?.assetType === 'audio'
+    && candidate?.provider === 'douyin'
+    && candidate?.sourceClient === 'douyin-page'
+    && Number(candidate?.webContentsId) > 0
+    && /^https?:\/\//i.test(String(candidate?.url || ''))
+    && candidate.url !== pageUrl;
+  const downloadUrl = useDouyinDirectAudio ? candidate.url : pageUrl;
   const common = {
     ...candidate,
-    url: pageUrl,
+    url: downloadUrl,
     pageUrl,
     sourceClient: useDouyinBrowserDownload ? 'douyin-page' : 'yt-dlp',
     downloadStrategy: useDouyinBrowserDownload ? 'direct' : 'merge',

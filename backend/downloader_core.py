@@ -52,6 +52,7 @@ class DownloadSettings:
     title: str = "Untitled"
     media_id: str = ""
     project_folder: str = ""
+    project_dir: Path | None = None
     asset_index: int = 0
     include_cover: bool = True
 
@@ -198,7 +199,7 @@ def _download_fallback_thumbnail(
 
 
 def _asset_task_directory(settings: DownloadSettings) -> Path:
-    candidate = settings.output_dir / _project_folder_name(settings)
+    candidate = settings.project_dir.resolve() if settings.project_dir else settings.output_dir / _project_folder_name(settings)
     candidate.mkdir(parents=True, exist_ok=True)
     return candidate
 
@@ -412,11 +413,26 @@ def download_urls(
     if not settings.audio_only and settings.asset_type != "subtitle" and not ffmpeg_available:
         log(_text(translate, "warning_ffmpeg_missing"))
 
-    task_folder = _project_folder_name(settings) if settings.project_folder or settings.media_id else "%(title).120B [%(id)s]"
+    if settings.project_dir:
+        task_dir = _asset_task_directory(settings)
+        # Use the exact directory resolved by Electron. This avoids rebuilding
+        # a Unicode title in a second runtime and accidentally producing a
+        # different (or mojibake) Windows path.
+        task_folder = task_dir.name
+        ydl_home = task_dir.parent
+    elif settings.project_folder or settings.media_id:
+        task_dir = _asset_task_directory(settings)
+        task_folder = task_dir.name
+        ydl_home = settings.output_dir
+    else:
+        task_folder = "%(title).120B [%(id)s]"
+        ydl_home = settings.output_dir
     asset_directory = "audio" if settings.audio_only else "video"
+    if settings.project_dir or settings.project_folder or settings.media_id:
+        (task_dir / asset_directory).mkdir(parents=True, exist_ok=True)
     media_file = asset_directory + "-%(format_id)s.%(ext)s"
     ydl_opts = {
-        "paths": {"home": str(settings.output_dir)},
+        "paths": {"home": str(ydl_home)},
         "outtmpl": {
             "default": f"{task_folder}/{asset_directory}/{media_file}",
             "chapter": f"{task_folder}/chapters/%(section_number)02d - %(section_title).120B.%(ext)s",

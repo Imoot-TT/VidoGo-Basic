@@ -25,6 +25,13 @@ def emit(payload: dict) -> None:
 
 
 def main() -> int:
+    # Electron writes the task payload as UTF-8. Do not let the Windows
+    # locale decode Chinese titles as a legacy code page, otherwise the
+    # worker can calculate a different output directory from the main app.
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8", errors="strict")
     raw = sys.stdin.read()
     if not raw.strip():
         emit({"type": "error", "message": "Missing task payload."})
@@ -71,6 +78,7 @@ def main() -> int:
             title=str(task.get("title") or task.get("fileName") or "Untitled"),
             media_id=str(task.get("mediaId") or ""),
             project_folder=str(task.get("projectFolder") or "").strip(),
+            project_dir=Path(task["projectDir"]) if task.get("projectDir") else None,
             asset_index=max(0, int(task.get("assetIndex") or 0)),
             include_cover=task.get("includeCover") is not False,
         )

@@ -76,6 +76,62 @@ def verify_core_helpers() -> None:
     assert_equal(settings.format_selector, "137+140", "download settings should retain an explicit format selector")
 
 
+def verify_project_directory_contract() -> None:
+    """A worker must use the Electron-resolved Unicode directory verbatim."""
+    captured_options: list[dict] = []
+
+    class FakeYoutubeDL:
+        def __init__(self, options: dict) -> None:
+            self.options = options
+            captured_options.append(options)
+            self.hooks = []
+            self.post_hooks = []
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args) -> None:
+            pass
+
+        def add_progress_hook(self, hook) -> None:
+            self.hooks.append(hook)
+
+        def add_post_hook(self, hook) -> None:
+            self.post_hooks.append(hook)
+
+        def download(self, _urls):
+            task_folder = self.options["outtmpl"]["default"].split("/", 1)[0]
+            output = Path(self.options["paths"]["home"]) / task_folder / "audio"
+            output.mkdir(parents=True, exist_ok=True)
+            final_path = output / "audio-mp4.mp4"
+            final_path.write_bytes(b"audio")
+            for hook in self.hooks:
+                hook({"status": "finished", "filename": str(final_path), "downloaded_bytes": 5, "total_bytes": 5})
+            for hook in self.post_hooks:
+                hook(str(final_path))
+            return 0
+
+    with tempfile.TemporaryDirectory() as output_dir:
+        project_dir = Path(output_dir) / "项目 音频 [unicode-123]"
+        with patch.dict(sys.modules, {"yt_dlp": types.SimpleNamespace(YoutubeDL=FakeYoutubeDL)}):
+            result = download_urls(
+                ["https://example.com/audio.mp4"],
+                DownloadSettings(
+                    output_dir=Path(output_dir),
+                    asset_type="audio",
+                    title="乱码标题 should not be used",
+                    project_dir=project_dir,
+                ),
+                lambda _message: None,
+                lambda _event: None,
+            )
+        assert_equal(result, (1, 0), "Unicode project directory download accounting")
+        assert_equal(project_dir.is_dir(), True, "resolved project directory should be created")
+        assert_equal((project_dir / "audio").is_dir(), True, "audio directory should be created before yt-dlp")
+        assert_equal(Path(captured_options[0]["paths"]["home"]), project_dir.parent, "yt-dlp home should use the resolved project parent")
+        assert_equal(captured_options[0]["outtmpl"]["default"].split("/", 1)[0], project_dir.name, "yt-dlp should use the exact project folder name")
+
+
 def verify_metadata_planning() -> None:
     info = {
         "id": "sample123",
@@ -499,6 +555,7 @@ def verify_project_cover_deduplication() -> None:
 
 def main() -> int:
     verify_core_helpers()
+    verify_project_directory_contract()
     verify_metadata_planning()
     verify_runtime_progress_hook()
     verify_image_asset_download()

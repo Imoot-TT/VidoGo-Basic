@@ -178,6 +178,8 @@ assert(main.includes('Math.min(10, concurrency)'), 'Main download queue must acc
 assert(main.includes('width: 1360') && main.includes('height: 860') && main.includes('minWidth: 980') && main.includes('minHeight: 680'), 'Main window dimensions must match VidBrowser');
 assert(main.includes("appendSwitch('disable-gpu-shader-disk-cache')")
   && main.includes("appendSwitch('disable-accelerated-video-decode')"), 'Electron playback compatibility switches must match VidBrowser');
+assert(main.includes('isHttpNavigationUrl') && main.includes("contents.on('will-redirect'") && main.includes("contents.on('will-frame-navigate'"), 'Embedded pages must block unregistered custom-protocol redirects');
+assert(app.includes('useDouyinDirectAudio') && app.includes('const downloadUrl = useDouyinDirectAudio ? candidate.url : pageUrl'), 'Douyin MP3 extraction must use the active signed media URL instead of re-parsing the page');
 assert(/\.download-actions-cell \.el-button\s*\{[^}]*display:\s*inline-flex[^}]*align-items:\s*center[^}]*justify-content:\s*center/s.test(css), 'Download row action icons must use a centered flex layout');
 assert(!html.includes('id="head-path"') && !app.includes('download-path-cell'), 'Download list must use the open-folder action instead of a redundant save-path column');
 
